@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description"
+        content="Interactive map of artificial sky brightness, citizen observations, dark sky places, and the Blue Ridge Parkway.">
+    <meta name="author" content="Chris Bennett">
+
+    <title>Where the Night Survives</title>
+
+    <!-- Bootstrap core CSS -->
+    <!-- <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"> -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <!-- Leaflet and the cluster plugin -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <!-- Title font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap">
+    <!-- My styles (always last) -->
+    <link rel="stylesheet" href="css/style.css">
+
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark static-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Where the Night Survives</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive"
+                aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light" target="_blank" rel="noopener"
+                            href="https://cardinalnews.org/2026/03/31/parkway-foundation-sees-bright-future-for-dark-sky-tourism/">Read
+                            the story</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="container-fluid mt-3">
+        <div class="row">
+
+            <div class="col-lg-3 order-2 order-lg-1">
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Where the night survives</h5>
+                        <p class="card-text">This map shows where artificial light brightens the night and how the
+                            Parkway's North Carolina overlooks measure up.</p>
+                    </div>
+                </div>
+                <button id="fly-parkway" class="btn btn-primary btn-block mb-3">Fly to the Parkway</button>
+                <button id="fly-us" class="btn btn-outline-light btn-block mb-3">Back to the U.S.</button>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Layers</h5>
+
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="chk-sky" checked>
+                            <label class="custom-control-label" for="chk-sky">Artificial sky brightness</label>
+                        </div>
+
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="chk-gan" checked>
+                            <label class="custom-control-label" for="chk-gan">Citizen observations (2019-2025)</label>
+                        </div>
+
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="chk-places" checked>
+                            <label class="custom-control-label" for="chk-places">Certified dark sky places</label>
+                        </div>
+
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="chk-parkway" checked>
+                            <label class="custom-control-label" for="chk-parkway">Parkway overlooks (zoom in)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Legend</h5>
+
+                        <div id="legend">
+                            <p class="legend-heading">Artificial sky brightness by zone</p>
+                            <img src="img/lp_key.png" alt="Color key from darker to brighter skies" class="legend-key">
+                            <div class="legend-ends">
+                                <span>Darker</span>
+                                <span>Brighter</span>
+                            </div>
+
+
+                            <div class="legend-row"><span class="sym sym-obs"></span>Citizen observation</div>
+                            <div class="legend-row"><span class="sym sym-cluster">12</span>Group of observations</div>
+                            <div class="legend-row"><span class="sym sym-place"></span>Certified dark sky place</div>
+                            <div class="legend-row"><span class="sym sym-route"></span>Blue Ridge Parkway</div>
+                            <div class="legend-row"><span class="sym sym-overlook"></span>Parkway overlook</div>
+
+                            <p class="legend-ends">Observations: Globe at Night, 2019&ndash;2025.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-9 order-1 order-lg-2 mb-3">
+                <div id="map"></div>
+            </div>
+
+        </div>
+        <footer class="text-center py-3">
+            Sky brightness: David Lorenz, Light Pollution Atlas 2025 &middot;
+            Observations: Globe at Night (2019&ndash;2025) &middot;
+            Dark sky places: DarkSky International, GFZ Data Services &middot;
+            Parkway: National Park Service &middot;
+            Basemap: &copy; Mapbox &copy; OpenStreetMap contributors
+            <br>
+            Map by Chris Bennett &middot; GHY 5818 Web Mapping, Appalachian State University &middot;
+            <a href="https://github.com/USERNAME/dark-skies-map" target="_blank" rel="noopener">About this map</a>
+        </footer>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="js/map.js"></script>
+
+
+
+</body>
+
+</html>

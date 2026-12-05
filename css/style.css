@@ -1,0 +1,106 @@
+/* Page colors: same neutral grays as the basemap, so the sky brightness colors stand out */
+body {
+    background-color: #0b0d12;
+    color: #e4e6eb;
+}
+
+a { color: #c9ccd3; }
+a:hover { color: #ffffff; }
+
+/* Navbar */
+.navbar { background-color: #11141a; }
+.navbar-brand { font-family: 'Montserrat', sans-serif; }
+
+/* Sidebar cards */
+.card{
+    background-color: #151922;
+    border-color: #262b36;
+    margin-bottom: 1rem;
+}
+.card-title { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; }
+.card-text { font-size: 0.9rem; color: #c9ccd3; }
+.card-body { padding: 1rem; }
+
+/* Checkboxes: neutral gray instead of Bootstrap blue */
+.custom-checkbox .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: #6b7180;
+    border-color: #6b7180;
+}
+
+/* Buttons */
+.btn-primary { background-color: #3a3f4b; border-color: #3a3f4b; }
+.btn-primary:hover { background-color: #4a505e; border-color: #4a505e; }
+
+/* Map: Leaflet needs an explicit height */
+#map {
+    height: 78vh;
+    border-radius: 6px;
+    background-color: #16181d; /* matches the basemap land while tiles load */
+}
+@media (max-width: 991px) {
+    #map { height: 45vh; } /* sidebar stacks above the map on small screens */
+}
+
+/* Legend */
+.legend-heading { font-size: 0.85rem; margin-bottom: 0.25rem; }
+.legend-key { width: 100%; height: auto; border-radius: 3px; }
+.legend-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #9aa0ab;
+    margin-bottom: 0.4rem;    /* was 0.75rem */
+}
+.legend-row {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-bottom: 0.2rem;    /* was 0.35rem */
+}
+.sym { display: inline-block; margin-right: 0.6rem; flex: 0 0 auto; }
+.sym-obs {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #f2f2f2; border: 1px solid #0b0d12;
+}
+.sym-cluster, .gan-cluster span {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #d9dbe0; color: #11141a;
+    font-size: 0.7rem; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.sym-place {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid #ffffff; background: transparent;
+}
+.sym-route { width: 24px; border-top: 3px dashed #e4e6eb; }
+.sym-overlook {
+    width: 10px; height: 10px; border-radius: 0;
+    background: #e4e6eb; border: 1px solid #0b0d12;
+    transform: rotate(45deg);
+}
+
+/* Cluster bubbles on the map (used by iconCreateFunction in map.js) */
+.gan-cluster { background: transparent; }
+.gan-cluster span { width: 36px; height: 36px; font-size: 0.8rem; }
+
+/* Parkway overlooks on the map: small gray diamonds */
+/* Parkway overlooks on the map: small gray diamonds
+   (the rotation goes on the inner span; Leaflet uses the outer element's transform for positioning) */
+.overlook-icon { background: transparent; }
+.overlook-icon span {
+    display: block;
+    width: 100%; height: 100%;
+    background: #e4e6eb;
+    border: 1px solid #0b0d12;
+    transform: rotate(45deg);
+}
+
+/* Popups in the page's dark style */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+    background: #151922;
+    color: #e4e6eb;
+}
+.leaflet-popup-content a { color: #c9ccd3; }
+
+/* Footer */
+footer { font-size: 0.85rem; color: #9aa0ab; }
