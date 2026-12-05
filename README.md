@@ -1,6 +1,6 @@
 # Where the Night Survives
  
-**Live map:** https://ionntag.github.io/dark-skies-map/
+**Live map:** https://bennettca3.github.io/dark-skies-map/
  
 ## About
  
